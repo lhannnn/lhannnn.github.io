@@ -6,14 +6,20 @@ description: Publication list of Han Luo
 ---
 
 {% assign publications = site.publication | sort: 'year' | group_by: 'year' | reverse %}
-{% assign category = site.data.publication-category %}
+{% assign used_categories = site.publication | map: 'category' | join: ',' | split: ',' %}
+{% assign categories = '' | split: ',' %}
+{% for type in site.data.publication-category.types %}
+  {% if used_categories contains type %}
+    {% assign categories = categories | push: type %}
+  {% endif %}
+{% endfor %}
 
 <style>
   [type=radio] {
     display: none !important;
   }
 
-  {% for type in category.types %}
+  {% for type in categories %}
   #publication-tag-{{ type | replace: ' / ', '' | replace: ' ', '-' }}:checked ~ .publication-filter-row .publication-tag-label#publication-label-{{ type | replace: ' / ', '' | replace: ' ', '-' }},
   {% endfor %}
   #publication-tag-all:checked ~ .publication-filter-row .publication-tag-label#publication-label-all {
@@ -22,7 +28,7 @@ description: Publication list of Han Luo
     color: rgb(var(--ink));
   }
 
-  {% for type in category.types %}
+  {% for type in categories %}
   #publication-tag-{{ type | replace: ' / ', '' | replace: ' ', '-' }}:checked ~ #publications > .publication-item:not(.publication-tag-{{ type | replace: ' / ', '' | replace: ' ', '-' }}) {
     display: none !important;
   }
@@ -43,13 +49,13 @@ description: Publication list of Han Luo
     </aside>
     <div class="publication-list flex-1">
       <input type="radio" name="publication-tag" id="publication-tag-all" aria-labelledby="publication-label-all" checked>
-      {% for cat in category.types %}
+      {% for cat in categories %}
       <input type="radio" name="publication-tag" id="publication-tag-{{ cat | replace: ' / ', '' | replace: ' ', '-' }}" aria-labelledby="publication-label-{{ cat | replace: ' / ', '' | replace: ' ', '-' }}">
       {% endfor %}
 
       <div class="publication-filter-row">
         <label for="publication-tag-all" class="publication-tag-label publication-tag-all publication-category" id="publication-label-all">All</label>
-        {% for cat in category.types %}
+        {% for cat in categories %}
         <label for="publication-tag-{{ cat | replace: ' / ', '' | replace: ' ', '-' }}" class="publication-tag-label publication-category publication-tag-{{ cat | replace: ' / ', '' | replace: ' ', '-' }}" id="publication-label-{{ cat | replace: ' / ', '' | replace: ' ', '-' }}">{{ cat }}</label>
         {% endfor %}
       </div>

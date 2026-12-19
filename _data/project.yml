@@ -2,7 +2,7 @@ project:
   - title: "HERA"
     description: "Harness-environment co-evolution for reliable agentic abstention."
     tags:
-      - arXiv 2026
+      - ICLR 2027
       - LLM Agents
       - Abstention
       - Harness Evolution

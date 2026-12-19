@@ -208,6 +208,23 @@ function initPublicationYearNav() {
     return;
   }
 
+  function updateVisibleYears() {
+    yearSections.forEach(function (section, index) {
+      var item = section.nextElementSibling;
+      var hasResults = false;
+      while (item && item.classList.contains('publication-item')) {
+        if (getComputedStyle(item).display !== 'none') {
+          hasResults = true;
+          break;
+        }
+        item = item.nextElementSibling;
+      }
+      section.hidden = !hasResults;
+      yearLinks[index].style.display = hasResults ? '' : 'none';
+    });
+    updateActiveYear();
+  }
+
   function setActiveYear(year) {
     yearLinks.forEach(function (link) {
       var isActive = link.getAttribute('data-year-link') === year;
@@ -217,12 +234,13 @@ function initPublicationYearNav() {
   }
 
   function updateActiveYear() {
-    var activeYear = yearSections[0].getAttribute('data-publication-year');
+    var activeYear = null;
     var threshold = window.innerHeight * 0.3;
 
     yearSections.forEach(function (section) {
+      if (section.hidden) return;
       var rect = section.getBoundingClientRect();
-      if (rect.top <= threshold) {
+      if (!activeYear || rect.top <= threshold) {
         activeYear = section.getAttribute('data-publication-year');
       }
     });
@@ -236,7 +254,10 @@ function initPublicationYearNav() {
     });
   });
 
-  updateActiveYear();
+  document.querySelectorAll('input[name="publication-tag"]').forEach(function (filter) {
+    filter.addEventListener('change', updateVisibleYears);
+  });
+  updateVisibleYears();
   window.addEventListener('scroll', updateActiveYear, { passive: true });
   window.addEventListener('resize', updateActiveYear);
 }

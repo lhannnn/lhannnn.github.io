@@ -1,5 +1,10 @@
 list:
+  - date: "2026-12"
+    date_label: "Dec 2026"
+    title: "HERA accepted to ICLR 2027"
+    description: '<a href="/publication/hera/">HERA</a> has been accepted to ICLR 2027!'
   - date: 2026-10-05
+    featured: false
     title: "HERA preprint released"
     description: 'Our <a href="https://arxiv.org/abs/2610.06563">HERA</a> preprint on harness–environment co-evolution is now available on arXiv.'
   - date: 2026-09-26

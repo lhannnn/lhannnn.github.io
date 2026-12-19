@@ -11,13 +11,14 @@ authors:
 coauthors:
   - "Han Luo"
   - "Bingbing Wen"
-venue: "arXiv:2610.06563"
-note: "Preprint"
-year: 2026
-month: 10
+venue: "ICLR 2027"
+venue_full: "International Conference on Learning Representations"
+note: "Accepted"
+year: 2027
+month: 4
 category:
-  - Preprint
-publication_type: "preprint"
+  - Conference
+publication_type: "conference"
 pdf: "https://arxiv.org/pdf/2610.06563"
 arxiv: "https://arxiv.org/abs/2610.06563"
 code: "https://github.com/lhannnn/HERA-Bench"
@@ -25,10 +26,11 @@ project_url: "https://hera-bench.github.io/"
 image: "/assets/images/project/hera-method.svg"
 abstract: "HERA improves agentic abstention by jointly evolving agent harnesses and executable environments. It constructs verified pairs of feasible and infeasible tasks through controlled environment mutations, then uses agent failures to guide harness adaptation and generate new tasks. On held-out tasks, the evolved harness improves abstention accuracy from 61.7% to 83.3% and feasible-task completion from 68.3% to 76.7%. The same harness transfers to 19 additional LLMs without model-specific optimization, improving abstention accuracy by 15.3 percentage points on average."
 bibtex: |
-  @misc{luo2026hera,
+  @inproceedings{luo2027hera,
     title={HERA: Harness-Environment Co-Evolution for Reliable Agentic Abstention},
     author={Han Luo and Bingbing Wen and Guang Yang and Zora Zhiruo Wang and Pan Lu and Lucy Lu Wang},
-    year={2026},
+    booktitle={International Conference on Learning Representations},
+    year={2027},
     eprint={2610.06563},
     archivePrefix={arXiv},
     primaryClass={cs.AI},
