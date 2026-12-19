@@ -97,40 +97,6 @@
   opacity: 0.85;
 }
 
-.home-conference {
-  margin-top: 1.25rem;
-  padding: .35rem 0 .35rem .85rem;
-  border-left: 2px solid #c18d75;
-}
-
-.home-conference-title {
-  margin: 0 0 .2rem;
-  font-family: inherit;
-  font-size: .875rem;
-  font-weight: 500;
-  line-height: 1.5;
-  color: #a34c2e;
-}
-
-.home-conference-text {
-  margin: 0 !important;
-  font-size: .85rem;
-  line-height: 1.6;
-}
-
-.home-conference-link {
-  white-space: nowrap;
-  text-decoration: underline !important;
-  text-decoration-color: rgb(var(--accent) / .35) !important;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-.home-conference-link:hover,
-.home-conference-link:focus-visible {
-  text-decoration-color: currentColor !important;
-}
-
 .home-research {
   margin: 1.25rem .75rem 0;
   border-bottom: 1px solid var(--separator-color);
